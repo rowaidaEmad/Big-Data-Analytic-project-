@@ -1,5 +1,5 @@
-"weather_label","cnt"
-"Clear",204.86927188294
-"Mist",175.165492957746
-"Light Rain/Snow",111.579281183932
-"Heavy Rain/Snow",74.3333333333333
+"weather_label","cnt","hours"
+"Clear",204.86927188294,11413
+"Mist",175.165492957746,4544
+"Light Rain/Snow",111.579281183932,1419
+"Heavy Rain/Snow",74.3333333333333,3
