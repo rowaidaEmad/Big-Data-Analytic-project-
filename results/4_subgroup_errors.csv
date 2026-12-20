@@ -1,0 +1,9 @@
+"Category","Subgroup","Hours","Mean_Actual","Baseline_RMSE","LM_RMSE","SVM_RMSE","CART_RMSE","CART_MAE","CART_Bias"
+"Day Type","Working Day",1805,198.75,117.92,87.69,53.31,58.88,36.78,3.12
+"Day Type","Non-Working Day",802,184.65,142.39,118.36,92.8,71.53,45.93,1.34
+"Time Period","Night",611,23.71,23.96,46.88,18.57,17.89,11.96,-1.31
+"Time Period","Morning",652,214.12,141.32,117.58,85,69.34,43.81,4.72
+"Time Period","Afternoon",657,293.46,152.89,116.77,81.17,76.88,53.05,7.67
+"Time Period","Evening",687,232.8,135.59,91.89,63.68,67.68,47.32,-0.9
+"Demand Level","High Demand (>= 449/hr)",273,588.92,262.85,198.48,122.87,105.49,75.97,54.28
+"Demand Level","Normal Demand (< 449/hr)",2334,148.27,98.18,78.44,58.23,56.01,35.34,-3.48

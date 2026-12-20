@@ -1,0 +1,56 @@
+================ S06: DATA SPLIT, LEAKAGE CHECKS & TUNING ================
+                    Partition  Rows Percent Mean_cnt SD_cnt
+      Training (Learning Set) 12165      70   188.16 180.77
+ Validation (Model Selection)  2607      15   190.58 183.81
+   Testing (Final Evaluation)  2607      15   194.41 181.81
+                 Full Dataset 17379     100   189.46 181.39
+--------------------------------------------------------------------------
+Overlap (Train/Val, Train/Test, Val/Test) : 0 / 0 / 0 (PASS)
+Row conservation                          : 12165 + 2607 + 2607 = 17379 (PASS)
+Factor level coverage in Training         : TRUE (PASS)
+Leakage check (casual/registered excluded): TRUE (PASS)
+Training-only cor(temp, atemp)            : 0.9875 (atemp excluded)
+Predictors (9): hr, mnth, yr, weekday, holiday, weathersit, temp, hum, windspeed
+
+--- Top 6 CART Hyperparameter Tuning Candidates (Validation Set) ---
+    cp maxdepth Leaves Train_RMSE Val_MAE  Val_MSE Val_RMSE Val_R2
+ 2e-04       15    191     53.058  39.168 3695.857   60.794 0.8906
+ 2e-04       20    191     53.058  39.168 3695.857   60.794 0.8906
+ 2e-04       10    170     55.205  40.333 3799.411   61.639 0.8875
+ 5e-04       10     99     61.576  44.539 4342.289   65.896 0.8714
+ 5e-04       15    100     61.408  44.573 4356.850   66.006 0.8710
+ 5e-04       20    100     61.408  44.573 4356.850   66.006 0.8710
+
+--- Radial SVM Cost Tuning (Validation Set, Lab 7 e1071) ---
+ cost Train_RMSE Val_MAE  Val_MSE Val_RMSE Val_R2
+    1     89.092  58.622 8459.458   91.975 0.7495
+    5     73.106  46.370 5559.331   74.561 0.8354
+   10     65.858  41.483 4479.579   66.930 0.8674
+
+================ S07: FINAL HELD-OUT TEST SET EVALUATION =================
+Negative raw test preds clipped to 0 -> LM: 280 | SVM: 132 | CART: 0
+
+--- Final Test Set Performance (n = 2,607 unseen hours) ---
+                                     Model    MAE      MSE    RMSE     R2 RMSE_Gain_vs_Base_Pct
+                    Baseline (Hourly Mean) 87.239 15865.08 125.957 0.5199                  0.00
+           Multiple Linear Regression (lm) 69.563  9634.15  98.154 0.7084                 22.07
+               Radial SVM (e1071, cost=10) 42.599  4617.08  67.949 0.8603                 46.05
+ CART Regression Tree (cp=2e-04, depth=15) 39.597  3974.09  63.040 0.8797                 49.95
+
+--- Generalization Check (Train vs Validation vs Test) ---
+                                     Model Train_RMSE Val_RMSE Test_RMSE Train_R2 Val_R2 Test_R2
+                    Baseline (Hourly Mean)    128.092  130.236   125.957   0.4979 0.4978  0.5199
+           Multiple Linear Regression (lm)     99.198  101.529    98.154   0.6988 0.6948  0.7084
+               Radial SVM (e1071, cost=10)     65.858   66.930    67.949   0.8673 0.8674  0.8603
+ CART Regression Tree (cp=2e-04, depth=15)     53.058   60.794    63.040   0.9138 0.8906  0.8797
+
+--- Subgroup Error Analysis on Held-Out Test Set (Winning Model: CART) ---
+     Category                 Subgroup Hours Mean_Actual Baseline_RMSE LM_RMSE SVM_RMSE CART_RMSE CART_MAE CART_Bias
+     Day Type              Working Day  1805      198.75        117.92   87.69    53.31     58.88    36.78      3.12
+     Day Type          Non-Working Day   802      184.65        142.39  118.36    92.80     71.53    45.93      1.34
+  Time Period                    Night   611       23.71         23.96   46.88    18.57     17.89    11.96     -1.31
+  Time Period                  Morning   652      214.12        141.32  117.58    85.00     69.34    43.81      4.72
+  Time Period                Afternoon   657      293.46        152.89  116.77    81.17     76.88    53.05      7.67
+  Time Period                  Evening   687      232.80        135.59   91.89    63.68     67.68    47.32     -0.90
+ Demand Level  High Demand (>= 449/hr)   273      588.92        262.85  198.48   122.87    105.49    75.97     54.28
+ Demand Level Normal Demand (< 449/hr)  2334      148.27         98.18   78.44    58.23     56.01    35.34     -3.48

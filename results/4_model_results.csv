@@ -1,4 +1,13 @@
-"","MAE","RMSE","R2"
-"Baseline",142.272,182.543,-0.001
-"Linear_Regression",76.215,102.631,0.684
-"Decision_Tree",48.344,72.127,0.844
+"Model","Partition","MAE","MSE","RMSE","R2","RMSE_Gain_vs_Base_Pct"
+"Baseline (Hourly Mean)","Training",88.153,16407.48,128.092,0.4979,0
+"Multiple Linear Regression (lm)","Training",70.089,9840.34,99.198,0.6988,22.56
+"Radial SVM (e1071, cost=10)","Training",39.699,4337.25,65.858,0.8673,48.59
+"CART Regression Tree (cp=2e-04, depth=15)","Training",34.909,2815.12,53.058,0.9138,58.58
+"Baseline (Hourly Mean)","Validation",88.481,16961.4,130.236,0.4978,0
+"Multiple Linear Regression (lm)","Validation",71.304,10308.17,101.529,0.6948,22.04
+"Radial SVM (e1071, cost=10)","Validation",41.483,4479.58,66.93,0.8674,48.61
+"CART Regression Tree (cp=2e-04, depth=15)","Validation",39.168,3695.86,60.794,0.8906,53.32
+"Baseline (Hourly Mean)","Testing",87.239,15865.08,125.957,0.5199,0
+"Multiple Linear Regression (lm)","Testing",69.563,9634.15,98.154,0.7084,22.07
+"Radial SVM (e1071, cost=10)","Testing",42.599,4617.08,67.949,0.8603,46.05
+"CART Regression Tree (cp=2e-04, depth=15)","Testing",39.597,3974.09,63.04,0.8797,49.95

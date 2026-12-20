@@ -1,0 +1,5 @@
+"Partition","Rows","Percent","Mean_cnt","SD_cnt"
+"Training (Learning Set)",12165,70,188.16,180.77
+"Validation (Model Selection)",2607,15,190.58,183.81
+"Testing (Final Evaluation)",2607,15,194.41,181.81
+"Full Dataset",17379,100,189.46,181.39
