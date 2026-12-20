@@ -37,7 +37,10 @@ dev.copy(png, "charts/1_distribution.png", width = 1200, height = 780, res = 140
 dev.off()
 
 #=========== F02: Average rentals by hour and day type ===========
-hourly <- aggregate(cnt ~ hr + day_type, data = bike, FUN = mean)
+hourly <- aggregate(bike$cnt,
+                    list(hr = bike$hr, day_type = bike$day_type),
+                    mean)
+names(hourly)[3] <- "cnt"
 work <- subset(hourly, day_type == "Working Day")
 free <- subset(hourly, day_type == "Non-Working Day")
 print(work[which.max(work$cnt), ])
@@ -61,7 +64,10 @@ dev.off()
 
 #=========== F04: Average demand by weather ===========
 # Include the number of hours because heavy rain/snow has very few observations.
-weather <- aggregate(cnt ~ weather_label, data = bike, FUN = mean)
+weather <- aggregate(bike$cnt,
+                     list(weather_label = bike$weather_label),
+                     mean)
+names(weather)[2] <- "cnt"
 weather$hours <- as.vector(table(bike$weather_label))
 print(weather)
 write.csv(weather, "results/2_avg_by_weather.csv", row.names = FALSE)
@@ -80,7 +86,9 @@ dev.copy(png, "charts/5_temperature.png", width = 1200, height = 780, res = 140,
 dev.off()
 
 #=========== F06: Total rentals by user type and year ===========
-users <- aggregate(cbind(casual, registered) ~ year_label, data = bike, FUN = sum)
+users <- aggregate(bike[, c("casual", "registered")],
+                   list(year_label = bike$year_label),
+                   sum)
 print(users)
 barplot(rbind(users$casual, users$registered) / 1000, names.arg = users$year_label,
         col = c("lightblue", "steelblue4"), legend.text = c("Casual", "Registered"),
@@ -98,7 +106,10 @@ dev.off()
 print(length(boxplot.stats(bike$cnt)$out))
 
 #=========== F08: Compare the same months across years ===========
-monthly <- aggregate(cnt ~ mnth + year_label, data = bike, FUN = mean)
+monthly <- aggregate(bike$cnt,
+                     list(mnth = bike$mnth, year_label = bike$year_label),
+                     mean)
+names(monthly)[3] <- "cnt"
 print(monthly)
 write.csv(monthly, "results/2_avg_by_month.csv", row.names = FALSE)
 barplot(rbind(monthly$cnt[monthly$year_label == 2011], monthly$cnt[monthly$year_label == 2012]),
@@ -109,7 +120,9 @@ dev.copy(png, "charts/eda_08_monthly.png", width = 1200, height = 780, res = 140
 dev.off()
 
 #=========== F09: Hourly patterns for each user type ===========
-by_user <- aggregate(cbind(casual, registered) ~ hr, data = bike, FUN = mean)
+by_user <- aggregate(bike[, c("casual", "registered")],
+                     list(hr = bike$hr),
+                     mean)
 write.csv(by_user, "results/2_users_by_hour.csv", row.names = FALSE)
 plot(by_user$hr, by_user$registered, type = "b", col = "navy", lwd = 2,
      ylim = c(0, max(by_user$registered, by_user$casual)), xlab = "Hour of day",
