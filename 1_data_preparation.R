@@ -64,7 +64,12 @@ sum(data$workingday != expected_workingday)          # -> 0
 hours_per_day <- table(data$dteday)
 sum(hours_per_day < 24)                     # days with missing hours -> 76
 24 * length(hours_per_day) - nrow(data)     # total missing hours -> 165
-# Example: 2012-10-29/30 = Hurricane Sandy, the system was closed.
+# Which hours of the day are missing? Each hour should appear once per day:
+length(hours_per_day) - table(data$hr)      # missing per hour -> most at 2-5 a.m.
+min(data$cnt)                               # -> 1: an hour with 0 rentals is never recorded
+head(sort(hours_per_day), 5)                # days with the fewest hours
+# -> 2012-10-29/30 = Hurricane Sandy, Jan 2011 = snowstorms: the system was closed.
+# So missing hours are mostly quiet night hours with 0 rentals, or closures.
 # We keep the data as it is and do not invent the missing hours.
 
 # 3f. Season codes: the Readme says 1 = spring, let's check
