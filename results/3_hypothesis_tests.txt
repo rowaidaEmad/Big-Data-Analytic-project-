@@ -2,17 +2,30 @@
 	Welch Two Sample t-test
 
 data:  clear and rainy
-t = 10.396, df = 41.348, p-value = 4.194e-13
+t = 23.5, df = 2196.6, p-value < 2.2e-16
 alternative hypothesis: true difference in means is not equal to 0
 95 percent confidence interval:
-  84.97051 125.93102
+  85.50519 101.07479
 sample estimates:
 mean of x mean of y 
-200.00763  94.55687 
+ 204.8693  111.5793 
 
+                Df    Sum Sq  Mean Sq F value Pr(>F)    
+season_label     3  37729358 12576453   409.2 <2e-16 ***
+Residuals    17375 534032233    30736                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
 
-	One-way analysis of means (not assuming equal variances)
+Fit: aov(formula = cnt ~ season_label, data = data)
 
-data:  avg_per_hour and season_label
-F = 155.07, num df = 3.00, denom df = 401.77, p-value < 2.2e-16
+$season_label
+                    diff       lwr         upr     p adj
+Spring-Winter  97.229500  87.54202 106.9169764 0.0000000
+Summer-Winter 124.901668 115.26026 134.5430748 0.0000000
+Fall-Winter    87.754288  77.96798  97.5405970 0.0000000
+Summer-Spring  27.672168  18.12517  37.2191613 0.0000000
+Fall-Spring    -9.475213 -19.16852   0.2180949 0.0581801
+Fall-Summer   -37.147380 -46.79465 -27.5001142 0.0000000
 
