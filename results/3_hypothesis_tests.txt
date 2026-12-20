@@ -1,0 +1,18 @@
+
+	Welch Two Sample t-test
+
+data:  clear and rainy
+t = 10.396, df = 41.348, p-value = 4.194e-13
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+  84.97051 125.93102
+sample estimates:
+mean of x mean of y 
+200.00763  94.55687 
+
+
+	One-way analysis of means (not assuming equal variances)
+
+data:  avg_per_hour and season_label
+F = 155.07, num df = 3.00, denom df = 401.77, p-value < 2.2e-16
+

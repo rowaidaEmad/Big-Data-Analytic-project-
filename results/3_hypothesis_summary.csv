@@ -1,0 +1,3 @@
+"test","method","statistic","p_value","decision"
+"H1: Clear vs Light Rain/Snow days","Welch t-test",10.4,4.19e-13,"Reject H0"
+"H2: Four seasons","Welch ANOVA",155.07,9.32e-67,"Reject H0"

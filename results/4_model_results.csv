@@ -1,0 +1,4 @@
+"","MAE","RMSE","R2"
+"Baseline",142.272,182.543,-0.001
+"Linear_Regression",76.215,102.631,0.684
+"Decision_Tree",48.344,72.127,0.844
