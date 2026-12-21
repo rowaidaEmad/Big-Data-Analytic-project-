@@ -9,3 +9,5 @@
 "Days with missing hours","76","Kept as is (e.g. Hurricane Sandy 2012-10-29/30)"
 "Total missing hours","165","Not invented / filled in"
 "Rows with humidity = 0","22","Replaced with the median humidity (0.63); rows kept (2011-03-10)"
+"Heavy rain/snow hours (weathersit = 4)","3","Kept; merged into rain/snow only in the ML step"
+"Outlier hours (cnt > 642, boxplot rule)","505","Kept: real rush hours (81% at 8, 17, 18h)"

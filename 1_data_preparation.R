@@ -20,7 +20,7 @@ summary(data)   # min / quartiles / mean / max of each column (and NA count if a
 # and temp, atemp, hum, windspeed are all between 0 and 1.
 
 
-# ---- Step 3: Look for the 4 data problems (Lab 3) -----------
+# ---- Step 3: Look for the 4 data problems -----------
 
 # 3a. INCOMPLETE data: missing values
 colSums(is.na(data))              # NA count per column -> all 0
@@ -78,6 +78,31 @@ aggregate(temp ~ season, data = data, FUN = mean)
 # so the real meaning is 1 = Winter, 2 = Spring, 3 = Summer, 4 = Fall.
 
 
+# 3g. Category counts (Labs 3-4: table): is any group too small?
+table(data$season)        # 4 seasons, all well filled
+table(data$weathersit)    # 1: 11413  2: 4544  3: 1419  4: only 3 hours!
+table(data$holiday)       # 500 holiday hours
+table(data$workingday)
+heavy_rain <- sum(data$weathersit == 4)
+heavy_rain                # -> 3: too few to learn from
+# We keep these 3 rows. The ML step merges code 4 into code 3 (rain/snow),
+# because a model cannot learn a group from only 3 examples.
+
+# 3h. Outliers in cnt (Lab 5: boxplot rule)
+# boxplot.stats() marks values above Q3 + 1.5 x IQR as outliers
+outliers <- boxplot.stats(data$cnt)
+upper_limit <- outliers$stats[5]
+upper_limit                                   # -> 642 bikes per hour
+n_outliers <- length(outliers$out)
+n_outliers                                    # -> 505 hours (2.9%)
+busy <- data[data$cnt > upper_limit, ]
+round(100 * mean(busy$hr %in% c(8, 17, 18)))  # -> 81% at 8:00, 17:00 or 18:00
+round(100 * mean(busy$workingday == 1))       # -> 82% on working days
+table(busy$yr)                                # -> almost all in 2012
+# These are real commuter peaks, not errors -> we KEEP them.
+# (We only fix values that are impossible, like humidity = 0.)
+
+
 # ---- Step 4: Transform (make the data easier to use) --------
 
 # 4a. Text dates -> real dates
@@ -129,7 +154,9 @@ quality <- data.frame(
              "workingday vs weekday/holiday mismatches",
              "Days with missing hours",
              "Total missing hours",
-             "Rows with humidity = 0"),
+             "Rows with humidity = 0",
+             "Heavy rain/snow hours (weathersit = 4)",
+             "Outlier hours (cnt > 642, boxplot rule)"),
   result = c(paste(nrow(data), "x 17"),
              paste(nrow(data), "x", ncol(data)),
              sum(is.na(data)),
@@ -139,7 +166,9 @@ quality <- data.frame(
              sum(data$workingday != expected_workingday),
              sum(hours_per_day < 24),
              24 * length(hours_per_day) - nrow(data),
-             hum_zero),
+             hum_zero,
+             heavy_rain,
+             n_outliers),
   action = c("Raw file kept unchanged",
              "Added 8 label / feature / encoded columns",
              "Nothing to fill",
@@ -149,7 +178,35 @@ quality <- data.frame(
              "Nothing to fix",
              "Kept as is (e.g. Hurricane Sandy 2012-10-29/30)",
              "Not invented / filled in",
-             "Replaced with the median humidity (0.63); rows kept (2011-03-10)")
+             "Replaced with the median humidity (0.63); rows kept (2011-03-10)",
+             "Kept; merged into rain/snow only in the ML step",
+             "Kept: real rush hours (81% at 8, 17, 18h)")
 )
 quality
 write.csv(quality, "results/1_data_quality.csv", row.names = FALSE)
+
+
+# ---- Step 7: Data dictionary (one row per column) ------------
+descriptions <- c(
+  instant = "Row number", dteday = "Date", season = "1 Winter, 2 Spring, 3 Summer, 4 Fall",
+  yr = "0 = 2011, 1 = 2012", mnth = "Month 1-12", hr = "Hour 0-23",
+  holiday = "1 = public holiday", weekday = "0 = Sunday ... 6 = Saturday",
+  workingday = "1 = Mon-Fri and not a holiday",
+  weathersit = "1 Clear, 2 Mist, 3 Light rain/snow, 4 Heavy rain/snow",
+  temp = "Temperature / 41", atemp = "Feels-like temperature / 50",
+  hum = "Humidity / 100 (zeros replaced by median)", windspeed = "Wind speed / 67",
+  casual = "Rentals by non-members", registered = "Rentals by members",
+  cnt = "Total rentals in the hour (target) = casual + registered",
+  season_label = "Season name", year_label = "2011 or 2012", month_label = "Jan ... Dec",
+  weekday_label = "Sun ... Sat", day_type = "Working Day / Non-Working Day",
+  weather_label = "Weather name", time_period = "Night, Morning, Afternoon, Evening",
+  time_period_code = "Label-encoded time_period: 1 Night ... 4 Evening")
+
+dictionary <- data.frame(
+  column      = names(data),
+  type        = sapply(data, function(x) class(x)[1]),
+  source      = ifelse(names(data) %in% names(read.csv("dataset/hour.csv", nrows = 1)), "original", "added"),
+  description = descriptions[names(data)],
+  row.names   = NULL)
+dictionary
+write.csv(dictionary, "results/1_data_dictionary.csv", row.names = FALSE)
